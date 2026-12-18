@@ -139,6 +139,9 @@ def get_perso_choice(persos):
 	return choice
 
 
+#####
+#Equipements et objets
+
 def recuperer_monstres_db(db):
 	return list(db["monsters"].find())
 
@@ -157,6 +160,14 @@ def est_equipe_en_vie(equipe):
 def selectionner_monstre_aleatoire(monstres):
 	import random
 	return random.choice(monstres)
+
+
+
+
+#########
+#Choisir une cible quand on attaque
+
+
 
 
 # lancer vague (equipe, monstre)
@@ -309,6 +320,13 @@ def enregistrer_score(db, score):
 	db.scores.insert_one(score)
 
 
+
+######
+#Sauvegarde et reprise de partie
+
+
+
+
 def lancer_jeu(db):
 	joueur = creer_joueur(db)
 
@@ -451,6 +469,5 @@ def afficher_leaderboard_joueur(db, player):
 	scores_db.append(player)
 	scores = get_top_scores(scores_db)
 	afficher_scores(scores)
-
 
 main()
